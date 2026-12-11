@@ -158,6 +158,8 @@ def on_batch(state, batch):
                     coin.buyers_total.add(e.get("user"))
             else:
                 coin.cum_sell += quote
+                # A single sell of 3+ SOL is a bundle dumping: mark the
+                # shock so open main-lane positions exit on the next batch.
                 if quote >= 3_000_000_000:
                     coin.last_shock_slot = e.get("slot", slot)
                 if coin.creator and e.get("user") == coin.creator:
